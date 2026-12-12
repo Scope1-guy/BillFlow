@@ -176,7 +176,7 @@
   /* font-family: "Honk", sans-serif; */
 }
 .page-header div {
-  gap: 20px;
+  gap: 30px;
 }
 .header-actions {
   display: flex;
@@ -318,6 +318,7 @@
   .page-header .btn,
   .header-actions .btn {
     flex: 1 1 auto;
+    margin-bottom: 8px;
   }
   .page-header > .btn {
     width: 100%;
