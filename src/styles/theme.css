@@ -1,0 +1,180 @@
+/* ===== DueSora dark theme =====
+   Screen only: printing keeps the light paper design.
+   To go back to the old look, remove the theme.css import from main.js. */
+
+@media screen {
+  /* "html:root" is more specific than the plain ":root" in base.css, so these colors win in any file order */
+  html:root {
+    color-scheme: dark;
+    --primary: #c4f36e;
+    --primary-dark: #a8e04f;
+    --primary-soft: rgba(196, 243, 110, 0.12);
+    --text: #f4f4f5;
+    --muted: #9a9aa2;
+    --border: #26262b;
+    --surface: #151517;
+    --background: #0a0a0b;
+    --hover: #1f1f23;
+    --green: #6fdc63;
+    --red: #ff7a7a;
+    --amber: #f5c04a;
+    --radius: 24px;
+    --radius-sm: 16px;
+    --shadow: none;
+    --gradient: linear-gradient(90deg, #c4f36e 0%, #5fd05a 100%);
+    --field: #1b1b1f;
+    --field-border: #2d2d33;
+  }
+
+  ::selection { background: rgba(196, 243, 110, 0.3); }
+
+  /* ----- Buttons ----- */
+  .btn { border-radius: 999px; min-height: 48px; font-weight: 600; }
+  .btn-primary { background: var(--gradient); color: #0a0a0b; }
+  .btn-primary:hover { background: var(--gradient); filter: brightness(1.08); }
+  .btn-secondary { background: #1e1e22; border-color: var(--field-border); color: var(--text); }
+  .btn-secondary:hover { background: #26262b; }
+  .btn-danger { background: var(--red); color: #0a0a0b; }
+  .btn-danger:hover { background: #ff9393; }
+  .btn-danger-outline { background: transparent; border-color: rgba(255, 122, 122, 0.45); color: var(--red); }
+  .btn-danger-outline:hover { background: rgba(255, 122, 122, 0.1); }
+  .icon-button { border-radius: 50%; }
+  .icon-danger:hover:not(:disabled) { background: rgba(255, 122, 122, 0.12); color: var(--red); }
+  .menu-button, .sidebar-close, .bell-button { background: #1b1b1f; }
+
+  /* ----- Forms ----- */
+  input, select, textarea { background: var(--field); border-color: var(--field-border); color: var(--text); border-radius: var(--radius-sm); }
+  input::placeholder, textarea::placeholder { color: #6c6c74; }
+  input:hover, select:hover, textarea:hover { border-color: #46464e; }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(196, 243, 110, 0.18); }
+  input[aria-invalid='true'], .field-invalid input, .field-invalid select { border-color: var(--red); }
+  input:disabled, select:disabled { background: #151517; color: #6c6c74; }
+  .search-box, .topbar-search { background: var(--field); border-color: var(--field-border); border-radius: 999px; }
+  .search-box:focus-within, .topbar-search:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(196, 243, 110, 0.15); }
+
+  /* ----- Layout ----- */
+  .sidebar { background: #0f0f11; }
+  .logo-mark { background: var(--gradient); border-radius: 12px; }
+  .logo-mark svg { stroke: #0a0a0b; }
+  .logo-text { color: var(--text); font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 1.7rem; letter-spacing: 0; }
+  .nav-link { color: #b4b4bb; border-radius: 14px; }
+  .nav-link:hover { background: var(--hover); color: var(--text); }
+  .nav-link.active { background: var(--primary-soft); color: var(--primary); }
+  .topbar { background: rgba(10, 10, 11, 0.85); }
+  .avatar { background: var(--primary-soft); color: var(--primary); }
+  .sidebar-backdrop { background: rgba(0, 0, 0, 0.65); }
+  .modal-overlay { background: rgba(0, 0, 0, 0.7); }
+  .auth-page, .legal-page { background: var(--background); }
+
+  /* ----- Cards, stats, badges ----- */
+  .stat-icon { border-radius: 14px; }
+  .stat-value { font-size: 1.9rem; }
+  .tone-green { background: rgba(111, 220, 99, 0.14); color: #8be67f; }
+  .tone-red { background: rgba(255, 122, 122, 0.14); color: #ff9a9a; }
+  .tone-blue { background: rgba(110, 168, 255, 0.14); color: #9bc2ff; }
+  .tone-purple { background: rgba(190, 140, 255, 0.14); color: #d0adff; }
+  .tone-amber { background: rgba(245, 192, 74, 0.14); color: #f7cf6d; }
+  .badge-paid { background: rgba(111, 220, 99, 0.14); color: #8be67f; }
+  .badge-sent { background: rgba(110, 168, 255, 0.14); color: #9bc2ff; }
+  .badge-partially-paid { background: rgba(245, 192, 74, 0.14); color: #f7cf6d; }
+  .badge-overdue { background: rgba(255, 122, 122, 0.14); color: #ff9a9a; }
+  .badge-draft { background: rgba(154, 154, 162, 0.16); color: #c0c0c7; }
+
+  /* ----- Tables and lists ----- */
+  .data-table th { color: var(--muted); }
+  .data-table td { border-bottom-color: #222226; }
+  .data-table tbody tr:hover { background: #1a1a1e; }
+  .activity-list li { border-bottom-color: #222226; }
+  .bell-list li + li { border-top-color: #222226; }
+  .line-item, .rate-box { background: #1a1a1e; }
+
+  /* ----- Messages and banners ----- */
+  .converter-result { background: var(--primary-soft); }
+  .form-message-error { background: rgba(255, 122, 122, 0.12); color: #ffb3b3; }
+  .form-message-info { background: var(--primary-soft); color: var(--primary); }
+  .confirm-message { color: #cfcfd6; }
+  .toast { background: #1e1e22; color: var(--text); border-color: var(--field-border); }
+  .reminder-banner { background: rgba(255, 122, 122, 0.09); border-color: rgba(255, 122, 122, 0.3); }
+  .reminder-banner.soon { background: rgba(245, 192, 74, 0.09); border-color: rgba(245, 192, 74, 0.3); }
+  .reminder-banner p { color: #b8b8bf; }
+
+  /* ----- Charts ----- */
+  .chart-gridline { stroke: #26262b; }
+  .chart-text { fill: #8e8e96; }
+  .chart linearGradient stop { stop-color: #c4f36e; }
+  .chart-dot { fill: #0a0a0b; }
+  .donut circle[stroke='#eef2f7'] { stroke: #26262b; }
+
+  /* ----- Invoice and receipt preview on screen ----- */
+  .doc-box { background: #1b1b1f; border-color: var(--field-border); }
+  .doc-amount { background: var(--gradient); color: #0a0a0b; }
+  .doc-table thead th { background: #232328; color: #d2d2d8; }
+  .doc-table tbody tr:nth-child(even) td { background: #19191c; }
+  .doc-totals .final { background: var(--gradient); }
+  .doc-totals .final dt, .doc-totals .final dd { color: #0a0a0b; }
+  .doc-pay { background: rgba(196, 243, 110, 0.07); }
+  .doc-footer { border-top-color: var(--border); }
+}
+
+/* ===== Mobile app feel and invoice screens ===== */
+
+/* Icon tile rows (client details) */
+.info-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.info-row + .info-row { border-top: 1px solid rgba(128, 128, 140, 0.18); }
+.info-tile { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: #f1f5f9; color: #475569; }
+.info-text { min-width: 0; }
+.info-label { display: block; font-size: 0.8rem; color: var(--muted); }
+.info-value { display: block; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Progress bar: Created > Sent > Paid */
+.doc-progress { margin-top: 24px; padding-top: 18px; border-top: 1px dashed rgba(128, 128, 140, 0.4); }
+.doc-progress-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: var(--muted); }
+.progress-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.progress-bar { height: 5px; overflow: hidden; border-radius: 99px; background: #2a2a30; }
+.progress-bar span { display: block; height: 100%; border-radius: 99px; background: var(--gradient, #5fd05a); }
+.progress-overdue .progress-bar span { background: var(--red, #ff7a7a); }
+.progress-labels { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
+.progress-labels span:nth-child(2) { text-align: center; }
+.progress-labels span:last-child { text-align: right; }
+
+/* Send and Share buttons */
+.send-row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+
+/* Bottom tab bar: phones and tablets only */
+.bottom-nav { display: none; }
+
+@media screen {
+  .money-cents { opacity: 0.5; }
+  .info-tile { background: #232328; color: #c9c9d0; }
+}
+
+@media screen and (max-width: 900px) {
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(15, 15, 17, 0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+  }
+  .bottom-tab {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 52px; padding: 6px 2px; border: 0; border-radius: 14px;
+    background: transparent; color: #9a9aa2; font: inherit; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+  }
+  .bottom-tab.active { background: var(--primary-soft); color: var(--primary); }
+  .page { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Round back button on phones: the arrow shows, the words stay for screen readers */
+@media screen and (max-width: 767px) {
+  .back-link {
+    width: 44px; height: 44px; margin-bottom: 10px; justify-content: center;
+    border-radius: 50%; background: #1b1b1f; color: var(--text); font-size: 0;
+  }
+  .back-link svg { width: 20px; height: 20px; }
+}
+
+@media print {
+  .bottom-nav, .info-tile { display: none !important; }
+}

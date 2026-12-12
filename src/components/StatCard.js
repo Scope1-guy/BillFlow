@@ -1,4 +1,5 @@
 import Icon from './Icon'
+import Money from './Money'
 
 // One summary card. Props: title, value, note, icon, tone (color) and danger (red value).
 export default function StatCard({ title, value, note, icon, tone = 'green', danger = false }) {
@@ -10,7 +11,7 @@ export default function StatCard({ title, value, note, icon, tone = 'green', dan
           <Icon name={icon} size={18} />
         </span>
       </div>
-      <p className={`stat-value ${danger ? 'danger' : ''}`}>{value}</p>
+      <p className={`stat-value ${danger ? 'danger' : ''}`}><Money text={value} /></p>
       <p className="stat-note">{note}</p>
     </div>
   )

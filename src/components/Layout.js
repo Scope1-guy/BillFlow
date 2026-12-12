@@ -9,6 +9,7 @@ import InstallButton from "./InstallButton";
 import NotificationBell from "./NotificationBell";
 import { useCurrency } from "../context/CurrencyContext";
 import { getReminders, maybeShowDailyReminder } from "../utils/reminders";
+import BottomNav from "./BottomNav";
 
 const navItems = [
   { to: "/", label: "Dashboard", icon: "dashboard", end: true },
@@ -188,6 +189,7 @@ export default function Layout() {
         </main>
       </div>
 
+<BottomNav onMore={() => setMenuOpen(true)} />
       <Toast />
     </div>
   );

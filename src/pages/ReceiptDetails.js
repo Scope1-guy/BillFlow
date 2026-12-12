@@ -6,6 +6,7 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import EmptyState from "../components/EmptyState";
 import DocumentHeader from "../components/DocumentHeader";
 import Icon from "../components/Icon";
+import Money from "../components/Money";
 import {
   calcLineTotal,
   calcTotals,
@@ -108,9 +109,7 @@ export default function ReceiptDetails() {
           </div>
           <div className="doc-amount">
             <span className="doc-amount-label">Amount paid</span>
-            <strong className="doc-amount-value">
-              {formatCurrency(totals.total)}
-            </strong>
+<strong className="doc-amount-value"><Money text={formatCurrency(totals.total)} /></strong>
           </div>
         </div>
 
@@ -160,10 +159,7 @@ export default function ReceiptDetails() {
               <dd>{formatCurrency(totals.taxAmount)}</dd>
             </div>
           )}
-          <div className="grand final">
-            <dt>Total paid</dt>
-            <dd>{formatCurrency(totals.total)}</dd>
-          </div>
+<div className="grand final"><dt>Total paid</dt><dd><Money text={formatCurrency(totals.total)} /></dd></div>
         </dl>
 
         {receipt.notes && (
